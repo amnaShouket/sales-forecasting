@@ -11,8 +11,8 @@ train['date'] = pd.to_datetime(train['date'])
 
 merged_df = train.merge(stores, on = 'store_nbr', how = 'left')
 
-
 merged_df['month'] = merged_df.date.dt.to_period('M')
+
 print(merged_df.groupby('month').sales.sum().sort_values(ascending=False).head(10))
 print(merged_df.groupby('store_nbr').sales.sum().sort_values(ascending=False).head(10))
 print(merged_df.groupby(['month', 'store_nbr']).sales.sum().sort_values(ascending = False).head(10))
